@@ -44,7 +44,8 @@ def is_weekend(play_date: str) -> bool:
 
 
 def is_peak_hour(hour: int) -> bool:
-    return isinstance(hour, int) and hour >= PEAK_START_HOUR
+    # Peak pricing applies from 18:00 onward (T3 fix).
+    return isinstance(hour, int) and not isinstance(hour, bool) and hour >= PEAK_START_HOUR
 
 
 def check_slot(play_date: str, start_hour: int, hours: int) -> dict:
