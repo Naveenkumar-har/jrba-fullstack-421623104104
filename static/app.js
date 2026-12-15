@@ -57,8 +57,12 @@
     mainNav: document.getElementById("main-nav"),
     tabLogin: document.getElementById("tab-login"),
     tabRegister: document.getElementById("tab-register"),
+    tabStaffLogin: document.getElementById("tab-staff-login"),
     loginPanel: document.getElementById("login-panel"),
     registerPanel: document.getElementById("register-panel"),
+    staffLoginPanel: document.getElementById("staff-login-panel"),
+    staffLoginForm: document.getElementById("staff-login-form"),
+    staffLoginMessage: document.getElementById("staff-login-message"),
   };
 
   function setMessage(target, text, type) {
@@ -235,9 +239,56 @@
       await loadMyBookings();
       if (state.currentUser && state.currentUser.role === "staff") {
         await loadAdminBookings();
+        scrollToId("staff-dashboard");
       }
     } catch (_err) {
       setMessage(el.loginMessage, "Could not connect to the server. Please try again.", "error");
+    }
+  }
+
+  async function handleStaffLogin(event) {
+    event.preventDefault();
+    clearMessage(el.staffLoginMessage);
+
+    const emailEl = document.getElementById("staff-login-email");
+    const passwordEl = document.getElementById("staff-login-password");
+    const email = ((emailEl && emailEl.value) || "").trim();
+    const password = (passwordEl && passwordEl.value) || "";
+
+    const details = {};
+    if (!email) details.email = "Email is required.";
+    if (!password) details.password = "Password is required.";
+    if (Object.keys(details).length > 0) {
+      setMessage(el.staffLoginMessage, "Validation failed: " + Object.values(details).join(" "), "error");
+      return;
+    }
+
+    showLoading(el.staffLoginMessage, "Logging in...");
+    try {
+      const { response, data } = await apiFetch("/api/auth/staff/login", {
+        method: "POST",
+        body: JSON.stringify({ email: email, password: password }),
+      });
+      if (!response.ok) {
+        setMessage(el.staffLoginMessage, extractErrorMessage(data, "Login failed."), "error");
+        return;
+      }
+
+      const user = data.user || null;
+      if (!user || user.role !== "staff") {
+        setMessage(el.staffLoginMessage, "Staff access required. Please use a staff account.", "error");
+        return;
+      }
+
+      state.currentUser = user;
+      renderAuthState();
+      setMessage(el.staffLoginMessage, "Staff login successful. Redirecting to dashboard...", "success");
+      clearMessage(el.message);
+      await loadMyBookings();
+      await loadAdminBookings();
+      scrollToId("staff-dashboard");
+    } catch (_err) {
+      setMessage(el.staffLoginMessage, "Could not connect to the server. Please try again.", "error");
     }
   }
 
@@ -966,9 +1017,9 @@
         String(b.id),
         b.customer_name || "-",
         b.court_name || "-",
-        b.sport || "-",
+        b.play_date || "-",
         formatTimeRange(b.start_hour, b.hours),
-        String(b.hours),
+        String(b.hours) + (Number(b.hours) === 1 ? " hr" : " hrs"),
         safeFormatRupees(b.amount),
       ];
 
@@ -1058,24 +1109,28 @@
   // ---------------------------
   function setupTabs() {
     if (!el.tabLogin || !el.tabRegister || !el.loginPanel || !el.registerPanel) return;
-    function showLogin() {
-      el.tabLogin.classList.add("active");
-      el.tabRegister.classList.remove("active");
-      el.tabLogin.setAttribute("aria-selected", "true");
-      el.tabRegister.setAttribute("aria-selected", "false");
-      el.loginPanel.style.display = "block";
-      el.registerPanel.style.display = "none";
+
+    function activateTab(tabName) {
+      const isLogin = tabName === "login";
+      const isRegister = tabName === "register";
+      const isStaff = tabName === "staff";
+
+      el.tabLogin.classList.toggle("active", isLogin);
+      el.tabRegister.classList.toggle("active", isRegister);
+      if (el.tabStaffLogin) el.tabStaffLogin.classList.toggle("active", isStaff);
+
+      el.tabLogin.setAttribute("aria-selected", isLogin ? "true" : "false");
+      el.tabRegister.setAttribute("aria-selected", isRegister ? "true" : "false");
+      if (el.tabStaffLogin) el.tabStaffLogin.setAttribute("aria-selected", isStaff ? "true" : "false");
+
+      el.loginPanel.style.display = isLogin ? "block" : "none";
+      el.registerPanel.style.display = isRegister ? "block" : "none";
+      if (el.staffLoginPanel) el.staffLoginPanel.style.display = isStaff ? "block" : "none";
     }
-    function showRegister() {
-      el.tabRegister.classList.add("active");
-      el.tabLogin.classList.remove("active");
-      el.tabRegister.setAttribute("aria-selected", "true");
-      el.tabLogin.setAttribute("aria-selected", "false");
-      el.registerPanel.style.display = "block";
-      el.loginPanel.style.display = "none";
-    }
-    el.tabLogin.addEventListener("click", showLogin);
-    el.tabRegister.addEventListener("click", showRegister);
+
+    el.tabLogin.addEventListener("click", () => activateTab("login"));
+    el.tabRegister.addEventListener("click", () => activateTab("register"));
+    if (el.tabStaffLogin) el.tabStaffLogin.addEventListener("click", () => activateTab("staff"));
   }
 
   function setupNav() {
@@ -1135,6 +1190,10 @@
 
     if (el.loginForm) {
       el.loginForm.addEventListener("submit", handleLogin);
+    }
+
+    if (el.staffLoginForm) {
+      el.staffLoginForm.addEventListener("submit", handleStaffLogin);
     }
 
     if (el.registerForm) {

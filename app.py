@@ -428,6 +428,40 @@ def create_app(test_config=None):
         user = {"id": row["id"], "name": row["name"], "email": row["email"], "role": row["role"]}
         return jsonify({"user": user})
 
+    @app.post("/api/auth/staff/login")
+    def staff_login():
+        data, err = get_json_body()
+        if err:
+            return err
+
+        details = {}
+        raw_email = data.get("email")
+        password = data.get("password")
+
+        if not isinstance(raw_email, str) or not raw_email.strip():
+            details["email"] = "Email is required."
+        if not isinstance(password, str) or not password:
+            details["password"] = "Password is required."
+        if details:
+            return validation_error(details)
+
+        email = raw_email.strip().lower()
+        row = query_db(
+            "SELECT id, name, email, role, password_hash FROM users WHERE email = ?",
+            (email,),
+            one=True,
+        )
+        if row is None or not check_password_hash(row["password_hash"], password):
+            return jsonify({"error": "Invalid email or password"}), 401
+
+        if row["role"] != "staff":
+            return jsonify({"error": "Staff access required"}), 403
+
+        session.clear()
+        session["user_id"] = row["id"]
+        user = {"id": row["id"], "name": row["name"], "email": row["email"], "role": row["role"]}
+        return jsonify({"user": user})
+
     @app.post("/api/auth/logout")
     def logout():
         session.clear()

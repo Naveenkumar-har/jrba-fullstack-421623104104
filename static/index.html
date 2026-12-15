@@ -308,8 +308,9 @@
         <div class="auth-layout">
           <div class="panel auth-panel">
             <div class="auth-tabs" role="tablist" aria-label="Authentication">
-              <button class="auth-tab active" id="tab-login" role="tab" aria-selected="true" aria-controls="login-panel" type="button">Login</button>
+              <button class="auth-tab active" id="tab-login" role="tab" aria-selected="true" aria-controls="login-panel" type="button">Customer Login</button>
               <button class="auth-tab" id="tab-register" role="tab" aria-selected="false" aria-controls="register-panel" type="button">Register</button>
+              <button class="auth-tab" id="tab-staff-login" role="tab" aria-selected="false" aria-controls="staff-login-panel" type="button">Staff Login</button>
             </div>
 
             <div id="login-panel" class="auth-tab-panel" role="tabpanel" aria-labelledby="tab-login">
@@ -326,9 +327,27 @@
                 <button class="btn btn-primary btn-block" type="submit">Login</button>
               </form>
               <div class="auth-demo">
-                <p class="auth-demo-title">Demo accounts</p>
-                <p class="auth-demo-text"><span class="demo-label">Staff:</span> ravi@aadukalam.in / Staff@123</p>
+                <p class="auth-demo-title">Demo customer account</p>
                 <p class="auth-demo-text"><span class="demo-label">Customer:</span> anitha@example.com / Anitha@123</p>
+              </div>
+            </div>
+
+            <div id="staff-login-panel" class="auth-tab-panel" role="tabpanel" aria-labelledby="tab-staff-login" style="display:none;">
+              <form id="staff-login-form" class="form" novalidate>
+                <div class="field">
+                  <label class="field-label" for="staff-login-email">Staff email</label>
+                  <input id="staff-login-email" name="email" class="field-input" type="email" autocomplete="username" placeholder="staff@aadukalam.in" required>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="staff-login-password">Password</label>
+                  <input id="staff-login-password" name="password" class="field-input" type="password" autocomplete="current-password" placeholder="Enter staff password" required>
+                </div>
+                <div id="staff-login-message" class="message" role="status" aria-live="polite"></div>
+                <button class="btn btn-primary btn-block" type="submit">Staff Login</button>
+              </form>
+              <div class="auth-demo">
+                <p class="auth-demo-title">Demo staff account</p>
+                <p class="auth-demo-text"><span class="demo-label">Staff:</span> ravi@aadukalam.in / Staff@123</p>
               </div>
             </div>
 
@@ -406,10 +425,10 @@
                   <th>ID</th>
                   <th>Customer</th>
                   <th>Court</th>
-                  <th>Sport</th>
+                  <th>Date</th>
                   <th>Time</th>
-                  <th>Hours</th>
-                  <th>Amount</th>
+                  <th>Duration</th>
+                  <th>Price</th>
                   <th>Status</th>
                   <th>Action</th>
                 </tr>
