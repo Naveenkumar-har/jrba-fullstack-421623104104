@@ -397,12 +397,7 @@ def create_app(test_config=None):
         user = query_db("SELECT id, name, email, role FROM users WHERE id = ?", (user_id,), one=True)
         return jsonify({"user": row_to_dict(user)}), 201
 
-    @app.post("/api/auth/login")
-    def login():
-        data, err = get_json_body()
-        if err:
-            return err
-
+    def _authenticate_user(data):
         details = {}
         raw_email = data.get("email")
         password = data.get("password")
@@ -412,7 +407,7 @@ def create_app(test_config=None):
         if not isinstance(password, str) or not password:
             details["password"] = "Password is required."
         if details:
-            return validation_error(details)
+            return None, validation_error(details)
 
         email = raw_email.strip().lower()
         row = query_db(
@@ -421,11 +416,21 @@ def create_app(test_config=None):
             one=True,
         )
         if row is None or not check_password_hash(row["password_hash"], password):
-            return jsonify({"error": "Invalid email or password"}), 401
+            return None, (jsonify({"error": "Invalid email or password"}), 401)
 
-        session.clear()
-        session["user_id"] = row["id"]
         user = {"id": row["id"], "name": row["name"], "email": row["email"], "role": row["role"]}
+        return user, None
+
+    @app.post("/api/auth/login")
+    def login():
+        data, err = get_json_body()
+        if err:
+            return err
+        user, auth_err = _authenticate_user(data)
+        if auth_err:
+            return auth_err
+        session.clear()
+        session["user_id"] = user["id"]
         return jsonify({"user": user})
 
     @app.post("/api/auth/staff/login")
@@ -433,33 +438,13 @@ def create_app(test_config=None):
         data, err = get_json_body()
         if err:
             return err
-
-        details = {}
-        raw_email = data.get("email")
-        password = data.get("password")
-
-        if not isinstance(raw_email, str) or not raw_email.strip():
-            details["email"] = "Email is required."
-        if not isinstance(password, str) or not password:
-            details["password"] = "Password is required."
-        if details:
-            return validation_error(details)
-
-        email = raw_email.strip().lower()
-        row = query_db(
-            "SELECT id, name, email, role, password_hash FROM users WHERE email = ?",
-            (email,),
-            one=True,
-        )
-        if row is None or not check_password_hash(row["password_hash"], password):
-            return jsonify({"error": "Invalid email or password"}), 401
-
-        if row["role"] != "staff":
+        user, auth_err = _authenticate_user(data)
+        if auth_err:
+            return auth_err
+        if user["role"] != "staff":
             return jsonify({"error": "Staff access required"}), 403
-
         session.clear()
-        session["user_id"] = row["id"]
-        user = {"id": row["id"], "name": row["name"], "email": row["email"], "role": row["role"]}
+        session["user_id"] = user["id"]
         return jsonify({"user": user})
 
     @app.post("/api/auth/logout")

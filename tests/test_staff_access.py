@@ -16,6 +16,10 @@ def login(client, email, password):
     return client.post("/api/auth/login", json={"email": email, "password": password})
 
 
+def staff_login(client, email, password):
+    return client.post("/api/auth/staff/login", json={"email": email, "password": password})
+
+
 def test_staff_login_with_seeded_staff_account(tmp_path):
     client = make_client(tmp_path)
     res = login(client, "ravi@aadukalam.in", "Staff@123")
@@ -24,6 +28,36 @@ def test_staff_login_with_seeded_staff_account(tmp_path):
     assert data["user"]["role"] == "staff"
     assert data["user"]["email"] == "ravi@aadukalam.in"
     assert "password_hash" not in data["user"]
+
+
+def test_staff_login_endpoint_accepts_valid_staff_credentials(tmp_path):
+    client = make_client(tmp_path)
+    res = staff_login(client, "ravi@aadukalam.in", "Staff@123")
+    assert res.status_code == 200
+    data = res.get_json()
+    assert data["user"]["role"] == "staff"
+    assert data["user"]["email"] == "ravi@aadukalam.in"
+
+
+def test_staff_login_endpoint_rejects_invalid_password(tmp_path):
+    client = make_client(tmp_path)
+    res = staff_login(client, "ravi@aadukalam.in", "WrongPass123")
+    assert res.status_code == 401
+    assert res.get_json()["error"] == "Invalid email or password"
+
+
+def test_staff_login_endpoint_rejects_missing_staff_account(tmp_path):
+    client = make_client(tmp_path)
+    res = staff_login(client, "missing.staff@aadukalam.in", "Staff@123")
+    assert res.status_code == 401
+    assert res.get_json()["error"] == "Invalid email or password"
+
+
+def test_staff_login_endpoint_rejects_customer_role(tmp_path):
+    client = make_client(tmp_path)
+    res = staff_login(client, "anitha@example.com", "Anitha@123")
+    assert res.status_code == 403
+    assert res.get_json()["error"] == "Staff access required"
 
 
 def test_staff_can_view_all_bookings_for_date_with_customer_name(tmp_path):
