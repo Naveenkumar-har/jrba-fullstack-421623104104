@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aadukalam Sports Arena - Book football turfs, badminton courts, and cricket nets in Salem, Tamil Nadu.">
+  <title>Aadukalam Sports Arena | Book Your Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true">
+    <span class="glow glow-a"></span>
+    <span class="glow glow-b"></span>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home" aria-label="Aadukalam Sports Arena home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 3v18M3 12h18"></path>
+            <path d="M7.2 7.2c1.4 1.1 3 1.7 4.8 1.7s3.4-.6 4.8-1.7M7.2 16.8c1.4-1.1 3-1.7 4.8-1.7s3.4.6 4.8 1.7"></path>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">AADUKALAM</span>
+          <span class="brand-sub">Sports Arena</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="main-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="#home">Home</a>
+        <a class="nav-link" href="#courts">Courts</a>
+        <a class="nav-link" href="#book">Book Now</a>
+        <a class="nav-link" href="#my-bookings-section">My Bookings</a>
+        <a class="nav-link staff-only-nav" id="staff-nav-link" href="#staff-dashboard">Staff Dashboard</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div id="user-info" class="user-info">
+          <span class="user-greeting">Guest</span>
+          <a class="btn btn-ghost btn-small" href="#auth-section" id="login-nav-btn">Login</a>
+        </div>
+        <button id="logout-btn" class="btn btn-ghost btn-small" type="button" style="display:none;">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="hero-content container">
+        <p class="eyebrow hero-eyebrow">
+          <span class="eyebrow-line" aria-hidden="true"></span>
+          Salem, Tamil Nadu
+        </p>
+        <h1 class="hero-title">
+          <span class="hero-title-line">BOOK YOUR GAME.</span>
+          <span class="hero-title-line accent">OWN YOUR TIME.</span>
+        </h1>
+        <p class="hero-lead">
+          Premium football turfs, badminton courts, and a cricket net &mdash; all in one arena.
+          Pick your slot, see the exact price, and lock it in before someone else does.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#book">
+            <span>Book a Slot</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a class="btn btn-outline-light" href="#courts">Explore Courts</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-value">5</span>
+            <span class="stat-label">Active Courts</span>
+          </div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat">
+            <span class="stat-value">16</span>
+            <span class="stat-label">Hours Daily</span>
+          </div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat">
+            <span class="stat-value">6 AM</span>
+            <span class="stat-label">To 10 PM</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="Arena highlights">
+      <div class="container trust-strip-inner">
+        <div class="trust-item">
+          <span class="trust-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
+          </span>
+          <span>Instant slot confirmation</span>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+          </span>
+          <span>Clear pricing with GST</span>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.4-7-10.2a4.2 4.2 0 0 1 7-2.8 4.2 4.2 0 0 1 7 2.8C19 16.6 12 21 12 21Z"/></svg>
+          </span>
+          <span>Built for Salem players</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-courts" id="courts">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Our Courts</p>
+            <h2 class="section-title">Find your <span class="accent-text">arena</span></h2>
+            <p class="section-lead">Five quality courts, maintained for serious play. Choose your sport and get straight to the game.</p>
+          </div>
+          <div class="filter-wrap">
+            <label class="field-label" for="sport-filter">Filter by sport</label>
+            <select id="sport-filter" class="field-input field-select">
+              <option value="">All sports</option>
+              <option value="Football">Football</option>
+              <option value="Badminton">Badminton</option>
+              <option value="Cricket">Cricket</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="courts-grid" class="courts-grid" aria-live="polite">
+          <!-- Court cards rendered by JS -->
+        </div>
+        <p id="courts-loading" class="muted loading-text">Loading courts...</p>
+      </div>
+    </section>
+    <section class="section section-book" id="book">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Book a Slot</p>
+          <h2 class="section-title">Reserve your <span class="accent-text">time</span></h2>
+          <p class="section-lead">Pick a court, choose a date, and see live availability. The price you see is the price you pay &mdash; GST included.</p>
+        </div>
+
+        <div class="booking-layout">
+          <div class="panel booking-panel">
+            <div class="panel-header">
+              <h3 class="panel-title">Booking details</h3>
+              <p class="panel-sub">All fields are required to confirm a booking.</p>
+            </div>
+
+            <div class="booking-form-grid">
+              <div class="field">
+                <label class="field-label" for="court-select">Court</label>
+                <select id="court-select" class="field-input field-select">
+                  <option value="">Loading courts...</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="date-input">Date</label>
+                <input id="date-input" class="field-input" type="date">
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="hours-select">Duration</label>
+                <select id="hours-select" class="field-input field-select">
+                  <option value="1">1 hour</option>
+                  <option value="2">2 hours</option>
+                  <option value="3">3 hours</option>
+                </select>
+              </div>
+
+              <div class="field field-inline-note">
+                <span class="field-label">Selected slot</span>
+                <div id="selected-slot-display" class="selected-slot-display">No slot selected</div>
+              </div>
+            </div>
+
+            <div class="slots-block">
+              <div class="slots-block-head">
+                <div>
+                  <h4 class="slots-title">Available slots</h4>
+                  <p class="slots-sub">Arena hours: 6:00 AM &ndash; 10:00 PM</p>
+                </div>
+                <div class="slots-legend" aria-label="Slot legend">
+                  <span class="legend-item"><span class="legend-dot legend-available"></span>Available</span>
+                  <span class="legend-item"><span class="legend-dot legend-selected"></span>Selected</span>
+                  <span class="legend-item"><span class="legend-dot legend-booked"></span>Booked</span>
+                </div>
+              </div>
+              <div id="slots" class="slots-grid" aria-live="polite">
+                <!-- Slots rendered by JS -->
+              </div>
+            </div>
+          </div>
+
+          <div class="panel quote-panel">
+            <div class="panel-header">
+              <h3 class="panel-title">Price quote</h3>
+              <p class="panel-sub">Transparent breakdown before you pay.</p>
+            </div>
+
+            <div id="quote-panel" class="quote-body">
+              <div class="quote-empty" id="quote-empty">
+                <div class="quote-empty-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+                </div>
+                <p>Select a court, date, slot, and duration to see your quote.</p>
+              </div>
+
+              <div id="quote-details" class="quote-details" style="display:none;">
+                <div class="quote-meta">
+                  <div class="quote-meta-row">
+                    <span class="quote-meta-label">Court</span>
+                    <span class="quote-meta-value" id="quote-court">-</span>
+                  </div>
+                  <div class="quote-meta-row">
+                    <span class="quote-meta-label">Date</span>
+                    <span class="quote-meta-value" id="quote-date">-</span>
+                  </div>
+                  <div class="quote-meta-row">
+                    <span class="quote-meta-label">Time</span>
+                    <span class="quote-meta-value" id="quote-time">-</span>
+                  </div>
+                </div>
+
+                <div class="quote-lines-wrap">
+                  <table class="quote-lines-table">
+                    <thead>
+                      <tr>
+                        <th>Hour</th>
+                        <th>Base</th>
+                        <th>Extras</th>
+                        <th class="align-right">Amount</th>
+                      </tr>
+                    </thead>
+                    <tbody id="quote-lines">
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="quote-totals">
+                  <div class="quote-total-row">
+                    <span>Subtotal</span>
+                    <span id="quote-subtotal">₹0</span>
+                  </div>
+                  <div class="quote-total-row">
+                    <span>GST (18%)</span>
+                    <span id="quote-gst">₹0</span>
+                  </div>
+                  <div class="quote-total-row quote-total-row-final">
+                    <span>Total</span>
+                    <span id="quote-total">₹0</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="message" class="message" role="status" aria-live="polite"></div>
+
+            <button id="book-btn" class="btn btn-primary btn-block" type="button">
+              <span>Confirm Booking</span>
+            </button>
+            <p class="booking-note">By booking, you agree to arrive on time. Cancellations are available from <strong>My Bookings</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-bookings" id="my-bookings-section">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>My Bookings</p>
+            <h2 class="section-title">Your <span class="accent-text">games</span></h2>
+            <p class="section-lead">Track your upcoming and past bookings. Need to change plans? Cancel an active booking here.</p>
+          </div>
+          <button id="refresh-bookings-btn" class="btn btn-ghost" type="button">Refresh</button>
+        </div>
+
+        <div class="panel">
+          <div id="my-bookings" class="bookings-list" aria-live="polite">
+            <p class="muted">Log in to see your bookings.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-auth" id="auth-section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Account</p>
+          <h2 class="section-title">Sign in to <span class="accent-text">play</span></h2>
+          <p class="section-lead">Create an account or log in to book a court and manage your reservations.</p>
+        </div>
+
+        <div class="auth-layout">
+          <div class="panel auth-panel">
+            <div class="auth-tabs" role="tablist" aria-label="Authentication">
+              <button class="auth-tab active" id="tab-login" role="tab" aria-selected="true" aria-controls="login-panel" type="button">Login</button>
+              <button class="auth-tab" id="tab-register" role="tab" aria-selected="false" aria-controls="register-panel" type="button">Register</button>
+            </div>
+
+            <div id="login-panel" class="auth-tab-panel" role="tabpanel" aria-labelledby="tab-login">
+              <form id="login-form" class="form" novalidate>
+                <div class="field">
+                  <label class="field-label" for="login-email">Email address</label>
+                  <input id="login-email" name="email" class="field-input" type="email" autocomplete="email" placeholder="you@example.com" required>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="login-password">Password</label>
+                  <input id="login-password" name="password" class="field-input" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+                </div>
+                <div id="login-message" class="message" role="status" aria-live="polite"></div>
+                <button class="btn btn-primary btn-block" type="submit">Login</button>
+              </form>
+              <div class="auth-demo">
+                <p class="auth-demo-title">Demo accounts</p>
+                <p class="auth-demo-text"><span class="demo-label">Staff:</span> ravi@aadukalam.in / Staff@123</p>
+                <p class="auth-demo-text"><span class="demo-label">Customer:</span> anitha@example.com / Anitha@123</p>
+              </div>
+            </div>
+
+            <div id="register-panel" class="auth-tab-panel" role="tabpanel" aria-labelledby="tab-register" style="display:none;">
+              <form id="register-form" class="form" novalidate>
+                <div class="field">
+                  <label class="field-label" for="register-name">Full name</label>
+                  <input id="register-name" name="name" class="field-input" type="text" autocomplete="name" placeholder="Your name" required minlength="2" maxlength="60">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="register-email">Email address</label>
+                  <input id="register-email" name="email" class="field-input" type="email" autocomplete="email" placeholder="you@example.com" required>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="register-password">Password</label>
+                  <input id="register-password" name="password" class="field-input" type="password" autocomplete="new-password" placeholder="At least 8 characters" required minlength="8">
+                  <p class="field-hint">Minimum 8 characters, with at least one letter and one number.</p>
+                </div>
+                <div id="register-message" class="message" role="status" aria-live="polite"></div>
+                <button class="btn btn-primary btn-block" type="submit">Create account</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="auth-side">
+            <div class="auth-side-card">
+              <p class="auth-side-label">Why book online?</p>
+              <ul class="check-list">
+                <li>
+                  <span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></span>
+                  <span><strong>No double bookings.</strong> See real availability before you commit.</span>
+                </li>
+                <li>
+                  <span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></span>
+                  <span><strong>No price confusion.</strong> Every quote shows base, peak, weekend, and GST.</span>
+                </li>
+                <li>
+                  <span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></span>
+                  <span><strong>Manage your games.</strong> View and cancel your bookings anytime.</span>
+                </li>
+              </ul>
+            </div>
+            <div class="auth-side-card auth-side-card-dark">
+              <p class="auth-side-quote">"The court is ready. The only thing missing is you."</p>
+              <p class="auth-side-quote-sub">Aadukalam Sports Arena, Salem</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-staff" id="staff-dashboard" style="display:none;">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Staff Dashboard</p>
+            <h2 class="section-title">Manage <span class="accent-text">bookings</span></h2>
+            <p class="section-lead">View all customer bookings for a selected date and manage cancellations.</p>
+          </div>
+          <div class="staff-date-wrap">
+            <label class="field-label" for="admin-date">Date</label>
+            <div class="staff-date-row">
+              <input id="admin-date" class="field-input" type="date">
+              <button id="admin-load-btn" class="btn btn-primary btn-small" type="button">Load</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div id="admin-message" class="message" role="status" aria-live="polite"></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Customer</th>
+                  <th>Court</th>
+                  <th>Sport</th>
+                  <th>Time</th>
+                  <th>Hours</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-bookings-body">
+                <tr><td colspan="9" class="table-empty">Select a date and load bookings.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="footer-brand-name">AADUKALAM <span class="accent-text">SPORTS ARENA</span></div>
+        <p class="footer-tagline">Salem, Tamil Nadu, India</p>
+        <p class="footer-small">Football &bull; Badminton &bull; Cricket</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <p class="footer-heading">Hours</p>
+          <p class="footer-text">Every day</p>
+          <p class="footer-text">6:00 AM &ndash; 10:00 PM</p>
+        </div>
+        <div class="footer-col">
+          <p class="footer-heading">Bookings</p>
+          <p class="footer-text">Book online anytime</p>
+          <p class="footer-text">Instant confirmation</p>
+        </div>
+        <div class="footer-col">
+          <p class="footer-heading">Location</p>
+          <p class="footer-text">Salem, Tamil Nadu</p>
+          <p class="footer-text">India</p>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Aadukalam Sports Arena. All rights reserved.</p>
+      <p class="footer-bottom-note">Built for the JRBA Full-Stack Developer Assessment.</p>
+    </div>
+  </footer>
+
+  <script src="/static/quote.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
