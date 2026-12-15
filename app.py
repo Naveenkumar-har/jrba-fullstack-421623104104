@@ -355,6 +355,7 @@ def create_app(test_config=None):
 
         result = pricing.quote(court, play_date, start_hour, hours)
         if "error" in result:
+            # T1 fix: return validation details in the expected API contract.
             return jsonify(result), 400
         return jsonify(result)
 
