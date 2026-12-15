@@ -23,8 +23,8 @@ GST_RATE = 0.18
 
 
 def _round_half_up_rupees(value: float) -> int:
-    """Round to the nearest rupee, with .5 rounded up."""
-    return int(math.floor(value + 0.5))
+    """Round to the nearest rupee, with .5 rounded up (T5 fix)."""
+    return int(math.floor(float(value) + 0.5))
 
 
 def _parse_date(play_date: str):

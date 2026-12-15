@@ -57,7 +57,7 @@ function isPeakHour(hour) {
 function roundHalfUpRupees(value) {
   const n = Number(value);
   if (!Number.isFinite(n)) return 0;
-  // Round to nearest rupee, .5 rounds up (T5 fix).
+  // Round to nearest rupee, .5 rounds up (T5 fix). Do not use Math.round for negatives/half cases.
   return Math.floor(n + 0.5);
 }
 
