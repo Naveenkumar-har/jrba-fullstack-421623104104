@@ -25,6 +25,7 @@ function slotLabel(hour) {
 function formatRupees(amount) {
   const value = Number(amount);
   if (!Number.isFinite(value)) {
+    // Guard against undefined/NaN showing in UI (T2 fix).
     return "₹0";
   }
   const rounded = Math.round(value);
