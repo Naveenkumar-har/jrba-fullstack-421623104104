@@ -62,6 +62,7 @@ def check_slot(play_date: str, start_hour: int, hours: int) -> dict:
     if not isinstance(start_hour, int) or isinstance(start_hour, bool):
         errors["start_hour"] = "Start hour must be a whole number."
     elif start_hour < OPEN_HOUR or start_hour > LAST_START_HOUR:
+        # Last valid start is 21:00 (9 PM) for a 1-hour booking ending at 22:00 (T4 fix).
         errors["start_hour"] = f"Start hour must be between {OPEN_HOUR} and {LAST_START_HOUR}."
 
     if not isinstance(hours, int) or isinstance(hours, bool):
