@@ -32,7 +32,8 @@ function formatRupees(amount) {
 }
 
 function todayISO() {
-  // Use local date parts to avoid UTC timezone shifting (T6 fix).
+  // Use local date parts to avoid UTC timezone shifting after midnight (T6 fix).
+  // Do NOT use toISOString().slice(0, 10) because that uses UTC.
   const now = new Date();
   const year = now.getFullYear();
   const month = pad2(now.getMonth() + 1);
